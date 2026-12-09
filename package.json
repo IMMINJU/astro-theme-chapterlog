@@ -26,10 +26,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.14",
-    "js-yaml": "^4.1.1",
-    "marked": "^17.0.4"
-  },
-  "devDependencies": {
-    "@types/js-yaml": "^4.0.9"
+    "js-yaml": "^5.5.1",
+    "marked": "^18.4.1"
   }
 }

@@ -1,4 +1,4 @@
-import yaml from "js-yaml";
+import { load as loadYaml } from "js-yaml";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -58,7 +58,7 @@ function loadBooks(): Book[] {
     if (!fs.existsSync(yamlPath)) continue;
 
     const raw = fs.readFileSync(yamlPath, "utf-8");
-    const data = yaml.load(raw) as BookYaml;
+    const data = loadYaml(raw) as BookYaml;
 
     result.push({
       slug: entry.name,

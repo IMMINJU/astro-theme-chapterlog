@@ -3,7 +3,7 @@ import WikiLayout from "../../layouts/WikiLayout.astro";
 import { books, getBook, getAllChapters } from "../../data/books";
 import { l } from "../../data/labels";
 import { marked } from "marked";
-import yaml from "js-yaml";
+import { load as loadYaml } from "js-yaml";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -31,7 +31,9 @@ if (fs.existsSync(mdPath)) {
   const raw = fs.readFileSync(mdPath, "utf-8");
   const fmEnd = raw.indexOf("---", 3);
   if (fmEnd !== -1) {
-    const fm = yaml.load(raw.slice(3, fmEnd)) as Record<string, unknown> | null;
+    // js-yaml v5 throws on empty input (v4 returned undefined)
+    const fmRaw = raw.slice(3, fmEnd);
+    const fm = fmRaw.trim() ? (loadYaml(fmRaw) as Record<string, unknown> | null) : null;
     content = raw.slice(fmEnd + 3).trim();
     if (fm?.sections && Array.isArray(fm.sections)) {
       sections = fm.sections.map(String);
